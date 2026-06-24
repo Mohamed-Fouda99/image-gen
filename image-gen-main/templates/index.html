@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title> Interior Decoration</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="workspace">
+      <div class="toolbar">
+        <div>
+          <h1>Smart AI-Based Interior Decoration</h1>
+          <p>Upload a room photo, describe the redesign, then refine the latest generated image.</p>
+        </div>
+        <span id="status" class="status">Ready</span>
+      </div>
+
+      <div class="layout">
+        <form id="generateForm" class="panel">
+          <label class="file-drop">
+            <input id="imageInput" name="image" type="file" accept=".jpg,.jpeg,.png,.webp">
+            <span>Choose room image</span>
+          </label>
+
+          <label>
+            Design prompt
+            <textarea id="promptInput" name="prompt" rows="7" required
+              placeholder="Make this living room warm modern with light oak furniture, layered lighting, soft curtains, and a neutral rug."></textarea>
+          </label>
+
+          <button id="generateButton" type="submit">Generate</button>
+          <div id="error" class="error" hidden></div>
+        </form>
+
+        <section class="preview-grid">
+          <article class="image-panel">
+            <div class="image-header">
+              <h2>Original</h2>
+            </div>
+            <div class="image-box">
+              <img id="originalPreview" alt="Original uploaded room preview" hidden>
+              <span id="originalPlaceholder">No image selected</span>
+            </div>
+          </article>
+
+          <article class="image-panel">
+            <div class="image-header">
+              <h2>Generated</h2>
+              <a id="downloadButton" download="generated-interior.png" hidden>Download</a>
+            </div>
+            <div class="image-box">
+              <img id="generatedImage" alt="Generated interior design" hidden>
+              <span id="generatedPlaceholder">No generation yet</span>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <form id="modifyForm" class="modify" hidden>
+        <label>
+          Modification prompt
+          <textarea id="modifyPrompt" rows="3" required
+            placeholder="Keep the layout and make the sofa olive green with warmer lighting."></textarea>
+        </label>
+        <button id="modifyButton" type="submit">Modify latest image</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
